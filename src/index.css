@@ -1,0 +1,82 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  @apply bg-black text-white font-body antialiased;
+}
+
+::selection {
+  background: #c6ff00;
+  color: #000;
+}
+
+.location-map__image {
+  filter: invert(95%) hue-rotate(180deg) brightness(80%) contrast(115%) saturate(0.2);
+  transform: scale(1.01);
+  transition: all 700ms ease;
+}
+
+.group:hover .location-map__image {
+  filter: invert(88%) hue-rotate(180deg) brightness(95%) contrast(108%) saturate(0.55);
+  transform: scale(1.05);
+}
+
+.location-map__vignette {
+  background:
+    linear-gradient(to right, #000 0%, rgba(0, 0, 0, 0.86) 8%, transparent 34%),
+    linear-gradient(to left, #000 0%, transparent 12%),
+    linear-gradient(to bottom, #000 0%, transparent 14%),
+    linear-gradient(to top, #000 0%, transparent 12%),
+    radial-gradient(ellipse 92% 88% at 50% 50%, transparent 52%, rgba(0, 0, 0, 0.52) 78%, #000 100%);
+}
+
+.ef-snapshot-pin__ring,
+.ef-snapshot-pin__badge {
+  position: absolute;
+  display: block;
+  border-radius: 9999px;
+}
+
+.ef-snapshot-pin__ring {
+  inset: -1px;
+  height: 34px;
+  width: 34px;
+  border: 1.5px solid rgba(198, 255, 0, 0.9);
+  animation: ef-snapshot-pulse 2.4s ease-out infinite;
+}
+
+.ef-snapshot-pin__ring--two {
+  animation-delay: 1.2s;
+}
+
+.ef-snapshot-pin__badge {
+  position: relative;
+  height: 34px;
+  width: 34px;
+  border: 2px solid #c6ff00;
+  background: #050505;
+  color: #c6ff00;
+  font-family: Inter, sans-serif;
+  font-size: 11px;
+  font-weight: 700;
+  line-height: 30px;
+  text-align: center;
+  letter-spacing: 0.02em;
+  box-shadow: 0 0 18px rgba(198, 255, 0, 0.55), 0 0 0 2px rgba(0, 0, 0, 0.75);
+}
+
+@keyframes ef-snapshot-pulse {
+  0% {
+    opacity: 0.9;
+    transform: scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(3.4);
+  }
+}
